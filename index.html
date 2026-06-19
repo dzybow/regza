@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Новое заявление</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>Заявление на проведение отбора проб, испытаний/измерений<br>в ИЛЦ Армавирского филиала ФБУЗ "ЦГиЭ в КК" </h1>
+    <form id="mainForm">
+        <div class="section">
+            <div class="form-group"><label class="required">Регистрационный номер заявления:</label>
+                <div class="flex-row-input"><input type="text" id="regnom" required><div class="clear-btn" title="Очистить" onclick="clearField('regnom', 'text')">✖</div></div>
+            </div>
+            <div class="section-title">Данные Заявителя</div>
+            <div class="form-group"><label class="required">Заявитель (наименование юридического лица, Ф.И.О. индивидуального предпринимателя):</label>
+                <div class="flex-row-input"><input type="text" id="applicant" required><div class="clear-btn" title="Очистить" onclick="clearField('applicant', 'text')">✖</div></div>
+            </div>
+            <div class="form-group"><label>В лице: (Ф.И.О. и должность руководителя)</label>
+                <div class="flex-row-input"><input type="text" id="representative"><div class="clear-btn" title="Очистить" onclick="clearField('representative', 'text')">✖</div></div>
+            </div>
+            <div class="form-group"><label class="required">Юридический адрес Заявителя (для физических лиц – регистрация по месту жительства):</label>
+                <div class="flex-row-input"><input type="text" id="legal_addr" required><div class="clear-btn" title="Очистить" onclick="clearField('legal_addr', 'text')">✖</div></div>
+            </div>
+            <div class="form-group"><label class="required">Фактический адрес Заявителя:</label>
+                <div class="flex-row-input"><input type="text" id="actual_addr" required><div class="clear-btn" title="Очистить" onclick="clearField('actual_addr', 'text')">✖</div></div>
+            </div>
+            <div class="form-group"><label>ИНН/КПП (для юридических лиц и индивидуальных предпринимателей):</label>
+                <div class="flex-row-input"><input type="text" id="inn_kpp" maxlength="25"><div class="clear-btn" title="Очистить" onclick="clearField('inn_kpp', 'text')">✖</div></div>
+            </div>
+            <div class="form-group"><label>ОГРН/ОГРН ИП:</label>
+                <div class="flex-row-input"><input type="text" id="ogrn" maxlength="15"><div class="clear-btn" title="Очистить" onclick="clearField('ogrn', 'text')">✖</div></div>
+            </div>
+            <div class="form-group"><label class="required">Номер телефона, факса, адрес электронной почты:</label>
+                <div class="flex-row-input"><input type="text" id="contacts" required><div class="clear-btn" title="Очистить" onclick="clearField('contacts', 'text')">✖</div></div>
+            </div>
+        </div>
+        <div class="section">
+            <div class="section-title">Объект и цель</div>
+            <div class="form-group"><label class="required">Объект (<i>магазин, производство, учреждение, организация и т.д.</i>):</label>
+                <div class="flex-row-input"><input type="text" id="object_name" required><div class="clear-btn" title="Очистить" onclick="clearField('object_name', 'text')">✖</div></div>
+            </div>
+            <div class="form-group"><label>Вид деятельности, осуществляемой на объекте (<i>ведомстенная классификация</i>):</label>
+                <div class="flex-row-input">
+                    <div class="custom-multiselect"><div class="multiselect-btn" id="btn_activity" onclick="toggleSelect('activity')">Выберите... <span>▼</span></div><div class="multiselect-options" id="activity"></div></div>
+                    <div class="clear-btn" title="Очистить" onclick="clearField('activity', 'multi', 'btn_activity')">✖</div>
+                </div>
+            </div>
+                        
+            <label>Типы исследований:</label>
+            <div class="checkbox-row"><input type="checkbox" name="ind_type" value="микробиологические"><span>Микробиологические</span></div>
+            <div class="checkbox-row"><input type="checkbox" name="ind_type" value="санитарно-химические"><span>Санитарно-химические</span></div>
+            <div class="checkbox-row"><input type="checkbox" name="ind_type" value="ГМО"><span>ГМО</span></div>
+            <div class="checkbox-row"><input type="checkbox" name="ind_type" value="физфакторы"><span>Физфакторы</span></div>
+            
+            <div class="form-group"><label class="required">Адрес, по которому необходимо проведение отбора проб/проведения измерений:</label>
+                <div class="flex-row-input"><input type="text" id="sampling_addr" required><div class="clear-btn" title="Очистить" onclick="clearField('sampling_addr', 'text')">✖</div></div>
+            </div>
+            <div class="form-group"><label>Цель исследования:</label>
+                <div class="flex-row-input"><select id="cel"><option value="Внеплановое контрольное (надзорное) мероприятие">Проведение испытаний по программе Заказчика</option>	<option value="Заявка на проведение испытаний от юр.лиц, ИП">Заявка на проведение испытаний от юр.лиц, ИП</option>	<option value="Заявки на проведение испытаний от физических лиц">Заявки на проведение испытаний от физических лиц</option>	<option value="Оценка соответствия">Оценка соответствия</option>	<option value="Оценка сроков годности">Оценка сроков годности</option>	<option value="Проведение испытаний по программе Заказчика">Внеплановое контрольное (надзорное) мероприятие</option>	<option value="Производственный контроль">Производственный контроль</option>	<option value="Профилактический визит">Профилактический визит</option>	<option value="С профилактической целью">С профилактической целью</option>	<option value="Санитарно-эпидемиологическая экспертиза на виды деятельности">Санитарно-эпидемиологическая экспертиза на виды деятельности</option></select><div class="clear-btn" title="Очистить" onclick="clearField('cel', 'select')">✖</div></div>
+            </div>
+            <div class="form-group"><label>Признак для цели исследования:</label>
+                <div class="flex-row-input"><select id="pricel"><option value=", По основной группировке (отсутствует)">По основной группировке (отсутствует)</option>	<option value=", Деятельность с использованием ПБА">Деятельность с использованием ПБА</option>	<option value=", Исследование показателя на конец срока годности">Исследование показателя на конец срока годности</option>	<option value=", ЛОК (Летняя оздоровительная кампания)">ЛОК (Летняя оздоровительная кампания)</option>	<option value=", Образовательная деятельность">Образовательная деятельность</option>	<option value=", От больных и с подозрением на заболевание">От больных и с подозрением на заболевание</option>	<option value=", Декларирование">Декларирование</option>	<option value=", С профилактической целью">С профилактической целью</option>	<option value=", Фармацевтическая деятельность">Фармацевтическая деятельность</option></select><div class="clear-btn" title="Очистить" onclick="clearField('pricel', 'select')">✖</div></div>
+            </div>
+            <div class="form-group"><label class="required">Согласованная дата отбора проб специалистами ИЛЦ:</label>
+                <div class="flex-row-input"><input type="date" id="sampling_date" required><div class="clear-btn" title="Очистить" onclick="clearField('sampling_date', 'date')">✖</div></div>
+            </div>
+            <div class="form-group"><label>Срочность проведения испытаний/измерений:</label>
+                <div class="flex-row-input"><select id="urgency"><option value="в общем порядке">обычный порядок испытаний/измерений</option><option value="в срочном порядке">испытания/измерения в срочном порядке (с двойной оплатой)</option></select><div class="clear-btn" title="Очистить" onclick="clearField('urgency', 'select')">✖</div></div>
+            </div>
+            <div class="form-group"><label>Поручаю третьему лицу выполнять все действия от моего имени, связанные с отбором проб и проведением испытаний/измерений (наименование организации; ФИО и паспортные данные доверенного)</label>
+                <div class="flex-row-input"><input type="text" id="attorney"><div class="clear-btn" title="Очистить" onclick="clearField('attorney', 'text')">✖</div></div>
+            </div>
+        </div>
+        <div class="section">
+            <div class="section-title">Приложение к заявлению</div>
+            <div class="checkbox-row"><input type="checkbox" id="check_delivery"><span>Отбор и доставка проб осуществлены мной (Заявителем) самостоятельно</span></div>
+            <div class="checkbox-row"><input type="checkbox" id="check_confid"><span>Я уведомлен о рисках получения недостоверных результатов исследований в связи с отсутствием уверенности в правильности <br>проведения отбора проб и условий доставки</span></div>
+            <div class="checkbox-row"><input type="checkbox" id="check_oblast"><span>Я ознакомлен с областью аккредитации ИЛЦ</span></div>
+            <div class="checkbox-row"><input type="checkbox" id="check_methods_req"><span>Для проведения отбора проб и испытаний/измерений самостоятельно выберу методы</span></div>
+            <div class="checkbox-row"><input type="checkbox" id="check_ilc_choice"><span>Оставляю право выбора оптимального метода отбора, методик испытаний/измерений и сроков исполнения за ИЛЦ</span></div>
+            <br>
+            <div class="form-group"><label>Типы объектов исследования:</label>
+                <div class="flex-row-input">
+                    <div class="custom-multiselect"><div class="multiselect-btn" id="btn_group" onclick="toggleSelect('opts_group')">Выберите... <span>▼</span></div><div class="multiselect-options" id="opts_group"></div></div>
+                    <div class="clear-btn" title="Очистить" onclick="clearField('opts_group', 'multi', 'btn_group')">✖</div>
+                </div>
+            </div>
+            <div class="form-group"><label>Уточнение наименования объекта отбора/испытания/измерения <i>(при небольшом количестве проб)</i>:</label>
+                <div class="flex-row-input"><input type="text" id="prob_name" placeholder="наименование объекта отбора/испытания/измерения"><div class="clear-btn" title="Очистить" onclick="clearField('prob_name', 'text')">✖</div></div>
+            </div>
+            <div class="form-group"><label>Определяемые показатели:</label>
+                <div class="flex-row-input">
+                    <div class="custom-multiselect"><div class="multiselect-btn" id="btn_ind" onclick="toggleSelect('opts_ind')">Выберите... <span>▼</span></div><div class="multiselect-options" id="opts_ind"></div></div>
+                    <div class="clear-btn" title="Очистить" onclick="clearField('opts_ind', 'multi', 'btn_ind')">✖</div>
+                </div>
+            </div>
+            <div class="form-group"><label>Методика выполнения испытания (НД):</label>
+                <div class="flex-row-input">
+                    <div class="custom-multiselect"><div class="multiselect-btn" id="btn_nd" onclick="toggleSelect('opts_nd')">Выберите... <span>▼</span></div><div class="multiselect-options" id="opts_nd"></div></div>
+                    <div class="clear-btn" title="Очистить" onclick="clearField('opts_nd', 'multi', 'btn_nd')">✖</div>
+                </div>
+            </div>
+            <div class="form-group"><label>Погрешность/неопределенность метода:</label>
+                <div class="flex-row-input"><select id="uncertainty_select"></select><div class="clear-btn" title="Очистить" onclick="clearField('uncertainty_select', 'select')">✖</div></div>
+            </div>
+            <div class="form-group"><label>НД на метод отбора проб (его необходимость):</label>
+                <div class="flex-row-input">
+                    <div class="custom-multiselect"><div class="multiselect-btn" id="btn_snd" onclick="toggleSelect('opts_snd')">Выберите... <span>▼</span></div><div class="multiselect-options" id="opts_snd"></div></div>
+                    <div class="clear-btn" title="Очистить" onclick="clearField('opts_snd', 'multi', 'btn_snd')">✖</div>
+                </div>
+            </div>
+            
+            <div class="form-group"><label class="required">Согласованный срок проведения испытаний до:</label>
+                <div class="flex-row-input"><input type="date" id="m_deadline" required><div class="clear-btn" title="Очистить" onclick="clearField('m_deadline', 'date')">✖</div></div>
+            </div>
+            <div class="checkbox-row"><input type="checkbox" id="check_oblast"><span>Я ознакомлен с выбранными для отбора проб НД, показателями, методами и методиками проведения испытаний/измерений </span></div>
+            <div class="checkbox-row"><input type="checkbox" id="check_send_prot"><span>По окончании испытаний/измерений, прошу отправить протокол(ы) на электронную почту, указанную мной в заявлении</span></div>
+            <div class="checkbox-row"><input type="checkbox" id="check_subcontract"><span>Оставляю право привлечения и выбора субподрядных организаций за ИЛЦ (при необходимости)</span></div>
+            
+            <div class="form-group"><label>Виды субподрядных работ (при необходимости):</label>
+                <div class="flex-row-input"><input type="text" id="sub_info" placeholder="виды субподрядных работ"><div class="clear-btn" title="Очистить" onclick="clearField('sub_info', 'text')">✖</div></div>
+            </div>
+        </div>
+        <div class="button-group">
+            <button type="button" id="generate-print" onclick="createDoc('print')">Напечатать заявление или сохранить в pdf</button>
+            <button type="button" id="generate-doc" onclick="createDoc('doc')">Сохранить заявление в doc и исправить</button>
+        </div>
+    </form>
+</div>
+</body></html>
